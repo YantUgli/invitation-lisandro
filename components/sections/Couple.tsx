@@ -55,7 +55,7 @@ function PersonCard({
       >
         {fullName}
       </p>
-      <p className="text-text-muted text-xs leading-relaxed max-w-[200px]">{parent}</p>
+      <p className="text-text-muted text-xs leading-relaxed max-w-50">{parent}</p>
       <a
         href={`https://instagram.com/${instagram.replace("@", "")}`}
         target="_blank"
@@ -63,7 +63,7 @@ function PersonCard({
         className="flex items-center gap-1.5 text-sage text-xs hover:text-sage-deep transition-colors"
         aria-label={`Instagram ${name}`}
       >
-        <AtSign size={12} />
+        {/* <AtSign size={12} /> */}
         {instagram}
       </a>
     </motion.div>
@@ -73,7 +73,7 @@ function PersonCard({
 export function Couple() {
   const { lang } = useLang();
   return (
-    <SectionWrapper className="bg-cream-warm text-center max-w-[480px] mx-auto">
+    <SectionWrapper className="bg-cream-warm text-center max-w-120 mx-auto">
       <p className="text-sage text-xs tracking-[0.3em] uppercase mb-1">{ui.coupleTitle[lang]}</p>
       <h2
         className="text-sage-deep mb-8"

@@ -6,7 +6,7 @@ export const couple = {
     fullName: "Ardi Pratama, S.Kom.",
     parent: "Putra dari Bapak Hendra & Ibu Dewi",
     instagram: "@Ardipratama",
-    photo: "/images/groom.jpg",
+    photo: "/images/groom_pict.jpg",
   },
   bride: {
     name: "Putri Anggraini",
@@ -98,6 +98,8 @@ export const gallery = [
   { src: "/images/gallery-4.jpg", alt: "Photo 4" },
   { src: "/images/gallery-5.jpg", alt: "Photo 5" },
   { src: "/images/gallery-6.jpg", alt: "Photo 6" },
+  { src: "/images/gallery-7.jpg", alt: "Photo 7" },
+
 ];
 
 export const bankAccounts = [

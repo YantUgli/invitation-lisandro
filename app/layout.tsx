@@ -23,6 +23,9 @@ const ebGaramond = EB_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ),
   title: "The Wedding of Ardi & Putri",
   description:
     "Undangan pernikahan digital Ardi & Putri — Sabtu, 12 Juli 2025.",
@@ -30,7 +33,7 @@ export const metadata: Metadata = {
     title: "The Wedding of Ardi & Putri",
     description: "Kami mengundang Anda untuk merayakan hari bahagia kami.",
     type: "website",
-    images: ["/images/og-cover.jpg"],
+    images: ["/images/cover-og.jpg"],
   },
 };
 

@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Web Undangan Pernikahan Digital
+
+Aplikasi undangan pernikahan digital berbasis Next.js dengan fitur personalisasi tamu, countdown, RSVP, galeri foto, dan musik otomatis.
 
 ## Getting Started
 
-First, run the development server:
+Jalankan development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000) di browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Untuk preview dengan nama tamu: `http://localhost:3000?to=Nama%20Tamu`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup
 
-## Learn More
+Salin `.env.example` ke `.env.local` dan isi variabel yang diperlukan:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cp .env.example .env.local
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+NEXT_PUBLIC_SITE_URL=https://undangan.domain-anda.com
+NEXT_PUBLIC_RSVP_ENDPOINT=https://your-api.com/rsvp
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Kustomisasi Konten
 
-## Deploy on Vercel
+Semua konten (nama mempelai, tanggal, lokasi, rekening, dll.) dikelola di satu file:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+content/invitation.ts
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Aset foto disimpan di `public/images/`, musik di `public/music/`.
+
+---
+
+## Konvensi Git Commit
+
+Proyek ini menggunakan **Conventional Commits**:
+
+```
+<type>: <deskripsi singkat>
+```
+
+### Tipe Commit
+
+| Tipe | Digunakan untuk |
+|---|---|
+| `feat` | Fitur baru (komponen, halaman, fungsi baru) |
+| `fix` | Perbaikan bug |
+| `chore` | Update aset, konten, dependensi, konfigurasi |
+| `style` | Perubahan tampilan/styling tanpa logika baru |
+| `refactor` | Restrukturisasi kode tanpa mengubah perilaku |
+| `docs` | Update dokumentasi / README |
+| `perf` | Optimasi performa |
+
+### Contoh
+
+```bash
+# Fitur baru
+git commit -m "feat: tambah section galeri dengan lightbox"
+
+# Perbaikan bug
+git commit -m "fix: perbaiki toggle musik yang tidak berfungsi setelah cover ditutup"
+
+# Update konten & aset
+git commit -m "chore: update foto cover, nama mempelai, dan musik"
+
+# Perubahan styling
+git commit -m "style: sesuaikan warna tombol RSVP dengan tema sage"
+
+# Update konfigurasi
+git commit -m "chore: tambah metadataBase untuk Open Graph"
+```
+
+### Aturan Tambahan
+
+- Gunakan bahasa **Indonesia atau Inggris** secara konsisten dalam satu commit
+- Deskripsi ditulis dengan huruf kecil
+- Tidak perlu titik di akhir deskripsi
+- Untuk perubahan besar, tambahkan body commit yang menjelaskan *apa* dan *mengapa*

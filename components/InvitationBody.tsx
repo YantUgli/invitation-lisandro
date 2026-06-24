@@ -19,6 +19,7 @@ import { LanguageProvider } from "@/lib/LanguageContext";
 export function InvitationBody() {
   const [opened, setOpened] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
+  // Audio lives here so it persists after Cover unmounts
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const handleOpen = () => {
@@ -27,7 +28,7 @@ export function InvitationBody() {
   };
 
   const toggleMusic = () => {
-    const audio = document.querySelector<HTMLAudioElement>("audio");
+    const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
       audio.play().catch(() => {});
@@ -40,8 +41,17 @@ export function InvitationBody() {
 
   return (
     <LanguageProvider>
+      {/* Persistent audio — survives Cover unmount */}
+      <audio
+        ref={audioRef}
+        loop
+        preload="none"
+        src="/music/Teman-hidup.mp3"
+        style={{ display: "none" }}
+      />
+
       {/* Cover — fixed overlay, shown until opened */}
-      {!opened && <Cover onOpen={handleOpen} />}
+      {!opened && <Cover onOpen={handleOpen} audioRef={audioRef} />}
 
       {/* Language toggle — visible after open */}
       {opened && <LanguageToggle />}
@@ -54,7 +64,7 @@ export function InvitationBody() {
         className={`relative min-h-screen transition-opacity duration-700 ${opened ? "opacity-100" : "opacity-0 pointer-events-none"}`}
       >
         {/* Desktop phone-frame wrapper */}
-        <div className="mx-auto w-full max-w-[480px] min-h-screen bg-cream shadow-2xl">
+        <div className="mx-auto w-full max-w-120 min-h-screen bg-cream shadow-2xl">
           <OpeningQuote />
           <Couple />
           <LoveStory />

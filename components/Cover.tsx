@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { RefObject, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
@@ -11,13 +11,13 @@ import { FloralCorner } from "@/components/ui/FloralCorner";
 
 interface Props {
   onOpen: () => void;
+  audioRef: RefObject<HTMLAudioElement | null>;
 }
 
-export function Cover({ onOpen }: Props) {
+export function Cover({ onOpen, audioRef }: Props) {
   const { lang } = useLang();
   const guestName = useGuestName();
   const [exiting, setExiting] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const handleOpen = () => {
     setExiting(true);
@@ -43,7 +43,7 @@ export function Cover({ onOpen }: Props) {
           {/* Background photo */}
           <div className="absolute inset-0">
             <Image
-              src="/images/cover.jpg"
+              src="/images/Hero.jpg"
               alt="Wedding cover photo"
               fill
               priority
@@ -53,7 +53,7 @@ export function Cover({ onOpen }: Props) {
               blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAABAAEDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABgUEB//EAB4QAAIBBAMAAAAAAAAAAAAAAAABAgMEERIhMf/EABUBAQEAAAAAAAAAAAAAAAAAAAAB/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AmaW3VXnUYuqRYk7Nep35AABP/9k="
             />
             {/* dark overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60" />
+            <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/40 to-black/60" />
           </div>
 
           {/* Floral corners */}
@@ -146,8 +146,6 @@ export function Cover({ onOpen }: Props) {
             </motion.button>
           </motion.div>
 
-          {/* Hidden audio element */}
-          <audio ref={audioRef} loop preload="none" src="/music/background.mp3" />
         </motion.div>
       ) : null}
     </AnimatePresence>
